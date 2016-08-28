@@ -45,7 +45,7 @@
     foreign key(book_id) references book);`
 
 
-create table fix_expense (
+`create table fix_expense (
     fexpense_id  int,
     weekly int,
     monthly_m int,
