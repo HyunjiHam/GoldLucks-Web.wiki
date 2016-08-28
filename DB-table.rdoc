@@ -1,12 +1,10 @@
-create table memo (
-    memo_id  int,
-    date date not null,
-    title varchar(30) not null,
-    detail  varchar(500),
+create table book (
     book_id  int,
-    primary key(memo_id),
-    foreign key(book_id) references book
-);
+    name  varchar(20) not null,
+    user_id  int,
+    primary key(book_id),
+    foreign key(user_id) references user
+);
 
 create table user(
     user_id  int,
