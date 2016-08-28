@@ -1,14 +1,27 @@
-`create table memo (`
-    `memo_id  int,`
-    `date date not null,`
-    `title varchar(30) not null,`
-    `detail  varchar(500),`
-    `book_id  int,`
-    `primary key(memo_id),`
-    `foreign key(book_id) references book`
-`);`
+`create table book (
+    book_id  int,
+    name  varchar(20) not null,
+    user_id  int,
+    primary key(book_id),
+    foreign key(user_id) references user);`
 
-create table income (
+
+`create table user(
+    user_id  int,
+    primary key(user_id),
+);`
+
+`create table memo (
+    memo_id  int,
+    date date not null,
+    title varchar(30) not null,
+    detail  varchar(500),
+    book_id  int,
+    primary key(memo_id),
+    foreign key(book_id) references book
+);`
+
+`create table income (
     income_id  int,
     date date not null,
     amount  float not null,
@@ -16,10 +29,10 @@ create table income (
     category  varchar (20),
     book_id  int,
     primary key(income_id),
-    foreign key(book_id) references book);
+    foreign key(book_id) references book);`
 
 
-create table expense (
+`create table expense (
     expense_id  int,
     date date not null,
     amount float not null,
@@ -29,7 +42,7 @@ create table expense (
     method char (10),
     book_id  int,
     primary key(expense_id),
-    foreign key(book_id) references book);
+    foreign key(book_id) references book);`
 
 
 create table fix_expense (
@@ -45,20 +58,8 @@ create table fix_expense (
     alarm_min int,
     book_id  int,
     primary key(expense_id),
-    foreign key(book_id) references book);
+    foreign key(book_id) references book);`
 
 
-create table book (
-    book_id  int,
-    name  varchar(20) not null,
-    user_id  int,
-    primary key(book_id),
-    foreign key(user_id) references user);
-
-
-create table user(
-    user_id  int,
-    primary key(user_id),
-);
 
 
